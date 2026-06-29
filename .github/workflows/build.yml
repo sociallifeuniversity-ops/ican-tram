@@ -1,0 +1,44 @@
+name: Dung ICAN ban thu
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+
+      - name: Cai Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Cai Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Tao khung Android
+        run: flutter create --org com.ari --project-name ican --platforms=android .
+
+      - name: Khoi phuc ma vo va cau hinh
+        run: |
+          git checkout -- lib pubspec.yaml
+          cp overlay/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+
+      - name: Lay goi phu thuoc
+        run: flutter pub get
+
+      - name: Dung ban thu
+        run: flutter build apk --release
+
+      - name: Dua ban thu len de tai ve
+        uses: actions/upload-artifact@v4
+        with:
+          name: ICAN-ban-thu
+          path: build/app/outputs/flutter-apk/app-release.apk
