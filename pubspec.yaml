@@ -1,0 +1,21 @@
+name: ican
+description: ICAN - Mang luoi Canh bao Khi hau Thong minh cho Nguoi lao dong Ngoai troi
+publish_to: 'none'
+
+# Luu y: moi lan phat hanh len cua hang, so sau dau + (build number) phai cao hon ban truoc.
+version: 2.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
